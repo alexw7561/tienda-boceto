@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Alba boutique</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Boceto interactivo de una tienda de ropa femenina en línea, minimalista, con nombre provisional Alba. Permite filtrar prendas, ver tallas, guardar favoritos, armar una bolsa y preparar un pedido de prueba.">
+<meta name="claude:search" content="Boceto interactivo de una tienda de ropa femenina en tallas XL a 3XL, minimalista, con nombre provisional Alba. Permite filtrar prendas, ver tallas, guardar favoritos, armar una bolsa y preparar un pedido de prueba.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600&display=swap">
 <style>
 /* Una sola apariencia clara. Perchero en la portada, catálogo en retícula, bolsa lateral. */
@@ -110,7 +109,6 @@ pre{white-space:pre-wrap;background:var(--blush);padding:16px;font:13px/1.6 var(
 @media(max-width:700px){.hero .wrap,.two,.pgrid,.perks{grid-template-columns:1fr}.perks div+div{border-left:0;border-top:1px solid var(--line)}.pgrid .photo{aspect-ratio:1;min-height:0}.pinfo{padding:22px}.logo{font-size:22px}.grid{gap:26px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<body>
 
 <div class="notice">Boceto de demostración · productos y precios de ejemplo · no se realizan ventas</div>
 <header><div class="wrap bar">
@@ -125,7 +123,7 @@ pre{white-space:pre-wrap;background:var(--blush);padding:16px;font:13px/1.6 var(
 <main>
 <section id="v-inicio" data-view>
  <div class="hero"><div class="wrap">
-  <div><div class="label">Colección de ejemplo</div><h1>Vestir bonito,<br><em>sin esfuerzo.</em></h1><p>Prendas femeninas y fáciles de combinar, elegidas una por una.</p><a class="btn" href="#tienda">Ver la colección</a></div>
+  <div><div class="label">Tallas XL · 2XL · 3XL</div><h1>Vestir bonito,<br><em>sin esfuerzo.</em></h1><p>Moda femenina en tallas XL a 3XL, elegida para que te quede bien y te encante.</p><a class="btn" href="#tienda">Ver la colección</a></div>
   <div class="rail" id="rail"></div>
  </div></div>
  <div class="wrap sect"><div class="head"><h2>Recién llegado</h2><a class="link" href="#tienda" style="color:inherit">Ver todo</a></div><div class="grid" id="newGrid"></div></div>
@@ -161,7 +159,7 @@ pre{white-space:pre-wrap;background:var(--blush);padding:16px;font:13px/1.6 var(
    <details><summary>¿Qué pasa con mis datos?</summary><p>Aviso de ejemplo: tu nombre y teléfono se usan solo para atender tu pedido. La tienda real necesita su aviso de privacidad completo.</p></details>
   </div>
   <div><h2>Guía de tallas</h2><p class="muted" style="margin:10px 0">Medidas de ejemplo en centímetros. Cada tienda debe medir sus propias prendas.</p><div id="guide"></div>
-   <h3 style="margin:30px 0 8px">Sobre la tienda</h3><p class="muted">Un espacio pequeño para ropa elegida con cuidado. Aquí va la historia de quien la atiende, con sus palabras.</p></div>
+   <h3 style="margin:30px 0 8px">Sobre la tienda</h3><p class="muted">Un espacio pequeño de moda en tallas extra, elegida con cuidado. Aquí va la historia de quien la atiende, con sus palabras.</p></div>
  </div>
 </section>
 </main>
@@ -192,7 +190,7 @@ const P=[
  ["Falda Clara","Faldas",390,"lapiz",["Negro","Arena"],{CH:3,M:4,G:2,EG:1},"Corte lápiz con abertura",""],
  ["Bolsa Carmela","Accesorios",450,"bolsa",["Arena","Vino","Negro"],{U:5},"Vinipiel, asa corta",""],
  ["Vestido Dalia","Vestidos",620,"midi",["Salvia","Rosa palo"],{CH:0,M:0,G:0,EG:0},"Algodón fresco","Agotado"]
-].map((a,id)=>({id,name:a[0],cat:a[1],price:a[2],shape:a[3],colors:a[4],stock:a[5],detail:a[6],tag:a[7],photo:""}));
+].map(a=>{if(!a[5].U)a[5]={XL:a[5].M,"2XL":a[5].G,"3XL":a[5].EG};return a}).map((a,id)=>({id,name:a[0],cat:a[1],price:a[2],shape:a[3],colors:a[4],stock:a[5],detail:a[6],tag:a[7],photo:""}));
 
 /* ===== Dibujos de las prendas ===== */
 const SHAPES={
@@ -210,7 +208,7 @@ const SHAPES={
 function art(p,color){
   if(p.photo) return `<svg viewBox="0 0 200 260"><image href="${p.photo}" width="200" height="260" preserveAspectRatio="xMidYMid slice"/></svg>`;
   const [body,lines]=SHAPES[p.shape], hanger=p.shape==="bolsa"?"":`<path d="M100 40V32q0-6 7-8t2-9q-8-6-12 3M100 40L64 ${/pantalon|ancho|falda|lapiz/.test(p.shape)?64:62}M100 40L136 ${/pantalon|ancho|falda|lapiz/.test(p.shape)?64:62}" fill="none" stroke="#2a2226" stroke-width="1.6"/>`;
-  return `<svg viewBox="0 0 200 260" role="img" aria-label="${p.name}">${hanger}<path d="${body}" fill="${COLORS[color]}" stroke="#2a222655" stroke-width="1.2" stroke-linejoin="round"/><path d="${lines}" fill="none" stroke="${color==="Negro"||color==="Azul noche"||color==="Vino"?"#ffffff66":"#2a222644"}" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 200 260" role="img" aria-label="${p.name}">${hanger}<g transform="translate(100 0) scale(${p.shape==="bolsa"?1:1.14} 1) translate(-100 0)"><path d="${body}" fill="${COLORS[color]}" stroke="#2a222655" stroke-width="1.2" stroke-linejoin="round"/><path d="${lines}" fill="none" stroke="${color==="Negro"||color==="Azul noche"||color==="Vino"?"#ffffff66":"#2a222644"}" stroke-width="1.2" stroke-linecap="round"/></g></svg>`;
 }
 
 /* ===== Estado ===== */
@@ -238,7 +236,7 @@ function render(){
   const n=bag.reduce((a,i)=>a+i.q,0);$("#bagCount").textContent=n;$("#bagCount").hidden=!n;
 }
 
-const GUIDE=`<table><tr><th>Talla</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr><tr><td>CH</td><td>86-90</td><td>66-70</td><td>92-96</td></tr><tr><td>M</td><td>91-96</td><td>71-76</td><td>97-102</td></tr><tr><td>G</td><td>97-102</td><td>77-82</td><td>103-108</td></tr><tr><td>EG</td><td>103-110</td><td>83-90</td><td>109-116</td></tr></table>`;
+const GUIDE=`<table><tr><th>Talla</th><th>Busto</th><th>Cintura</th><th>Cadera</th></tr><tr><td>XL</td><td>106-112</td><td>88-94</td><td>114-120</td></tr><tr><td>2XL</td><td>113-120</td><td>95-102</td><td>121-128</td></tr><tr><td>3XL</td><td>121-128</td><td>103-110</td><td>129-136</td></tr></table>`;
 
 /* ===== Ficha de producto ===== */
 let cur,color,size;
@@ -323,7 +321,7 @@ function route(){
 }
 addEventListener("hashchange",route);
 
-["CH","M","G","EG"].forEach(s=>$("#fSize").add(new Option("Talla "+s,s)));
+["XL","2XL","3XL"].forEach(s=>$("#fSize").add(new Option("Talla "+s,s)));
 Object.keys(COLORS).forEach(c=>$("#fColor").add(new Option(c,c)));
 $("#guide").innerHTML=GUIDE;
 $("#rail").innerHTML=[5,0,7].map(i=>`<button data-open="${i}" aria-label="Ver ${P[i].name}">${art(P[i],P[i].colors[0])}</button>`).join("");
@@ -331,5 +329,5 @@ if(CONFIG.whatsapp)$("#phoneText").textContent=CONFIG.whatsapp;
 bag=bag.filter(i=>P[i.id]&&P[i.id].stock[i.size]>0);
 render();route();
 </script>
-</body>
-</html>
+
+</body></html>
